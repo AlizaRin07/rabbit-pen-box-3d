@@ -31,4 +31,4 @@ p5.js 1.11.1 · A-Frame 1.6.0 · AFrameP5 v2.3
 
 ## AI use
 
-Claude converted the 3MF file to GLB and helped write this scene from the class example. TODO: say if AI helped design the box.
+I used AI to help design the box. Claude converted the 3MF file to GLB and helped write this scene from the class example.
