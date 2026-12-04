@@ -25,11 +25,13 @@ function setup() {
     });
     world.add(floor);
 
-    // the model is 10 cm wide in real life, so I make it 20 times bigger here
+    // the model is 10 cm wide in real life, so I make it 25 times bigger here
+    // it starts a little turned, so you can see two walls at once
     box = new AFrameP5.GLTF({
         asset: 'penbox',
-        x: 0, y: 0, z: -3,
-        scaleX: 20, scaleY: 20, scaleZ: 20
+        x: 0, y: 0, z: 1.5,
+        rotationY: 30,
+        scaleX: 25, scaleY: 25, scaleZ: 25
     });
     world.add(box);
 }
