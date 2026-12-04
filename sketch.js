@@ -58,6 +58,12 @@ function setup() {
         scaleX: 25, scaleY: 25, scaleZ: 25
     });
     world.add(box);
+
+    // W A S D move the camera; slow it down a little so it is easy to stay near the box
+    let cam = document.querySelector('[wasd-controls]');
+    if (cam) {
+        cam.setAttribute('wasd-controls', 'acceleration', 20);
+    }
 }
 
 function draw() {
