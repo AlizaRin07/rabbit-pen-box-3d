@@ -6,6 +6,30 @@
 let world;
 let box;
 
+// Arrow keys are only for turning the box.
+// A-Frame's camera also listens to the arrow keys, so without this the camera
+// would move at the same time. I catch the arrow keys first, remember which
+// ones are down, and do not pass them on. W A S D still move the camera.
+let arrows = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false };
+window.addEventListener('keydown', function (e) {
+    if (e.code in arrows) {
+        arrows[e.code] = true;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+    }
+}, true);
+window.addEventListener('keyup', function (e) {
+    if (e.code in arrows) {
+        arrows[e.code] = false;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+    }
+}, true);
+// if the window loses focus while a key is down, stop turning
+window.addEventListener('blur', function () {
+    for (let k in arrows) arrows[k] = false;
+});
+
 function setup() {
     // A-Frame draws the 3D scene, so p5 does not need its own canvas
     noCanvas();
@@ -38,16 +62,17 @@ function setup() {
 
 function draw() {
     // arrow keys turn the box, so you can look at every wall and joint
-    if (keyIsDown(LEFT_ARROW)) {
+    // (the camera does not move with them; W A S D move the camera)
+    if (arrows.ArrowLeft) {
         box.spinY(-1.5);
     }
-    if (keyIsDown(RIGHT_ARROW)) {
+    if (arrows.ArrowRight) {
         box.spinY(1.5);
     }
-    if (keyIsDown(UP_ARROW)) {
+    if (arrows.ArrowUp) {
         box.spinX(-1.5);
     }
-    if (keyIsDown(DOWN_ARROW)) {
+    if (arrows.ArrowDown) {
         box.spinX(1.5);
     }
 }
